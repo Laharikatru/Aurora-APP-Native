@@ -1,8 +1,13 @@
 import { User, SleepEntry, Habit, NutritionEntry, HealthMemory } from '../types';
 import { format } from 'date-fns';
+import { Platform } from 'react-native';
 
-// FIXED: Direct Groq API - no CORS proxy needed in React Native
-const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+// Web needs a CORS proxy, native doesn't
+const GROQ_BASE = 'https://api.groq.com/openai/v1';
+const GROQ_API_URL = Platform.OS === 'web'
+  ? `https://corsproxy.io/?${encodeURIComponent(GROQ_BASE + '/chat/completions')}`
+  : `${GROQ_BASE}/chat/completions`;
+
 const API_KEY = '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';
 const MODEL = 'llama-3.1-8b-instant';
 
@@ -81,8 +86,7 @@ export async function sendMessageToAurora(
 
     if (!response.ok) {
       const err = await response.text();
-      console.error('Groq error status:', response.status);
-      console.error('Groq error body:', err);
+      console.error('Groq error:', response.status, err);
       throw new Error(`API error: ${response.status}`);
     }
 
@@ -99,7 +103,7 @@ export async function sendMessageToAurora(
     };
   } catch (error) {
     console.error('Aurora AI error:', error);
-    return { message: "Connection issue. Check your internet connection and try again." };
+    return { message: "Connection issue. Check your internet and try again." };
   }
 }
 

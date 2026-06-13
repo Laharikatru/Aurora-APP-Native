@@ -9,7 +9,9 @@
     "splash": {
       "backgroundColor": "#0A0A1A"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -24,7 +26,9 @@
         {
           "microphonePermission": "Allow Aurora to access your microphone for voice companion features."
         }
-      ]
+      ],
+      "expo-font",
+      "expo-secure-store"
     ],
     "scheme": "aurora",
     "extra": {

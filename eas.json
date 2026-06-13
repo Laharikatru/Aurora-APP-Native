@@ -5,11 +5,7 @@
   "build": {
     "preview": {
       "android": {
-        "buildType": "apk",
-        "env": {
-          "EXPO_ROUTER_APP_ROOT": "app"
-        },
-        "gradleCommand": ":app:assembleRelease"
+        "buildType": "apk"
       }
     }
   }

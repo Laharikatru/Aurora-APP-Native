@@ -7,47 +7,26 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "splash": {
-      "resizeMode": "contain",
-      "backgroundColor": "#0A0A14"
+      "backgroundColor": "#0A0A1A"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "com.aurora.healthcompanion",
-      "infoPlist": {
-        "NSMicrophoneUsageDescription": "Aurora uses your microphone for voice conversations with your health companion.",
-        "NSSpeechRecognitionUsageDescription": "Aurora uses speech recognition to understand your voice commands."
-      }
-    },
+    "assetBundlePatterns": ["**/*"],
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0A0A14"
+        "backgroundColor": "#0A0A1A"
       },
-      "permissions": [
-        "RECORD_AUDIO",
-        "VIBRATE",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS"
-      ],
       "package": "com.aurora.healthcompanion"
     },
     "plugins": [
       "expo-router",
-      
       [
         "expo-av",
         {
-          "microphonePermission": "Aurora uses your microphone for voice conversations with your health companion."
+          "microphonePermission": "Allow Aurora to access your microphone for voice companion features."
         }
       ]
     ],
     "scheme": "aurora",
-    "experiments": {
-      "typedRoutes": true
-    },
     "extra": {
       "router": {
         "origin": false
